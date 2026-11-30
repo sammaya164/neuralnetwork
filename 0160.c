@@ -600,7 +600,7 @@ void vector_print(const Vector* pVector)
         printf("%.3f", pVector->data[i]);
 
         if(i < pVector->size - 1)
-            printf(", ");
+            printf("  ");
     }
 }
 
@@ -625,7 +625,7 @@ void show_result(Sequential* pSeq, Matrix* pX, Matrix* pT)
         printf(" -> ");
         vector_print(&y);
 
-        printf(" target = ");
+        printf("  target = ");
         vector_print(&target);
         
         printf("\n");
@@ -636,7 +636,6 @@ void show_result(Sequential* pSeq, Matrix* pX, Matrix* pT)
         vector_destroy(&y);
     }
 }
-
 
 /* ===== main ===== */
 
