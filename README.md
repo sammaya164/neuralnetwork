@@ -65,6 +65,7 @@ cc 0170.c -o neuralnetwork
 ### 開発環境
 
 言語：C
+
 コンパイラ：Clang
 
 ### ライセンス
