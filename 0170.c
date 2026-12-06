@@ -1,4 +1,9 @@
-/* C言語でニューラルネットワークを作る Lv.17 Backwardによる連鎖律 */
+/*
+* Copyright (c) 2026 Sammaya
+* SPDX-License-Identifier: MIT
+*/
+
+/* C言語でニューラルネットワークを作る Lv.17 SequentialのBackwardの完成 */
 
 #include <stdio.h>
 #include <stdlib.h>
@@ -244,7 +249,7 @@ double sigmoid_backward(double y, double dy)
         t : 正解値
         y : 推論値
 */
-double sse(const Vector* pY, const Vector* pT)
+double sse(const Vector* pY, const Vector* pT)  /* この関数は使用しませんが、参考のため残します */
 {
     double sum = 0.0;
 
