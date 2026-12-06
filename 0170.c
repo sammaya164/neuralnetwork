@@ -3,7 +3,7 @@
 * SPDX-License-Identifier: MIT
 */
 
-/* C言語でニューラルネットワークを作る Lv.17 バックプロパゲーションの完成 */
+/* C言語でニューラルネットワークを作る Lv.17 関数合成と連鎖律 */
 
 #include <stdio.h>
 #include <stdlib.h>
