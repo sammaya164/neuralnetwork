@@ -249,7 +249,7 @@ double sigmoid_backward(double y, double dy)
         t : 正解値
         y : 推論値
 */
-double sse(const Vector* pY, const Vector* pT)  /* この関数は使用しませんが、参考のため残します */
+double sse(const Vector* pY, const Vector* pT)
 {
     double sum = 0.0;
 
@@ -261,6 +261,7 @@ double sse(const Vector* pY, const Vector* pT)  /* この関数は使用しま�
 
     return 0.5 * sum;
 }
+/* sse関数は使用してませんが、参考のため残します */
 
 
 /*
@@ -377,7 +378,12 @@ void linear_backward_impl(Layer* pLayer, const Vector* pDy, Vector* pDx)
     /* 重みの勾配 */
     for(int r = 0; r < pLinear->weight.rows; r++)
         for(int c = 0; c < pLinear->weight.cols; c++)
-            matrix_set(&pLinear->dWeight, r, c, pDy->data[r] * pLinear->input.data[c]);
+            matrix_set(
+                &pLinear->dWeight,
+                r, 
+                c, 
+                pDy->data[r] * pLinear->input.data[c]
+            );
 
     /* バイアスの勾配 */
     vector_copy(pDy, &pLinear->dBias);
@@ -492,7 +498,8 @@ void activation_backward_impl(Layer* pLayer,  const Vector* pDy, Vector* pDx)
 
     /* 勾配 */
     for(int i = 0; i < pDy->size; i++)
-        pDx->data[i] = pActivation->activation_backward(pActivation->output.data[i], pDy->data[i]);
+        pDx->data[i] 
+            = pActivation->activation_backward(pActivation->output.data[i], pDy->data[i]);
 }
 
 
@@ -508,7 +515,11 @@ void activation_destroy_impl(Layer* pLayer)
 
 
 /* Activation Create */
-Activation activation_create(int size, ActivationForward forward, ActivationBackward backward)
+Activation activation_create(
+    int size, 
+    ActivationForward forward, 
+    ActivationBackward backward
+)
 {
     Activation activation = {0};
 
@@ -602,7 +613,11 @@ void sequential_backward(Sequential* pSeq, const Vector* pDy, Vector* pDx)
 
     /* 出力側から入力側へ逆向きに計算 */
     for (int i = layerCount - 1; i >= 0; i--)
-        pSeq->layers[i]->backward(pSeq->layers[i], &pSeq->gradients[i + 1], &pSeq->gradients[i]);
+        pSeq->layers[i]->backward(
+            pSeq->layers[i], 
+            &pSeq->gradients[i + 1], 
+            &pSeq->gradients[i]
+        );
     
     /* 入力に対する勾配を返す */
     vector_copy(&pSeq->gradients[0], pDx);
