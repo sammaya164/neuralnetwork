@@ -1,9 +1,9 @@
 /*
-* Copyright (c) 2026 Sammaya
+* Copyright (c) 2026 Sammaya164
 * SPDX-License-Identifier: MIT
 */
 
-/* C言語でニューラルネットワークを作る Lv.18 データの重複を解消する */
+/* C言語でニューラルネットワークを作る Lv.18 中間データをSequentialで一元管理する */
 
 #include <stdio.h>
 #include <stdlib.h>
@@ -216,13 +216,28 @@ void matrix_transpose_mul_vector(const Matrix* m, const Vector* x, Vector* y)
 /* 行列の1行をベクトルとして取得 */
 Vector matrix_get_row(const Matrix* m, int row)
 {
+    /* rowがmの行の範囲外の場合 */
+    if(row < 0 || row >= m->rows)
+    {
+        fprintf(stderr,
+            "matrix_get_row: Row index out of bounds.\n");
+
+        return (Vector){0}; // size:0, data:NULLのベクトルを返す
+    }
+
     Vector v = vector_create(m->cols);
 
+    /* vector_createでメモリの確保に失敗していた場合 */
+    if(v.data == NULL)
+        return v; // size:0, data:NULLのベクトルを返す
+
+    /* 正常な処理 */
     for(int c = 0; c < m->cols; c++)
         v.data[c] = matrix_get(m, row, c);
 
     return v;
 }
+
 
 /* ===== 活性化関数 ===== */
 
@@ -391,6 +406,9 @@ void linear_backward_impl (
 
     /* 入力の勾配 */
     matrix_transpose_mul_vector(&pLinear->weight, pDy, pDx);
+
+    /* 使用しない引数 */
+    (void)pY;
 }
 
 
@@ -501,6 +519,9 @@ void activation_backward_impl (
     for(int i = 0; i < pDy->size; i++)
         pDx->data[i] 
             = pActivation->activation_backward(pY->data[i], pDy->data[i]);
+
+    /* 使用しない引数 */
+    (void)pX;
 }
 
 
@@ -508,6 +529,9 @@ void activation_backward_impl (
 void activation_destroy_impl(Layer* pLayer)
 {
     /* 何もしない */
+
+    /* 使用しない引数 */
+    (void)pLayer;
 }
 
 
