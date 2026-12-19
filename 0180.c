@@ -62,7 +62,6 @@ void vector_copy(const Vector* v1, Vector* v2)
     if(v1->size != v2->size)
     {
         fprintf(stderr, "vector_copy: Vector sizes do not match.\n");
-        fprintf(stderr, "%d, %d\n", v1->size, v2->size);
         return;
     }
 
@@ -216,28 +215,13 @@ void matrix_transpose_mul_vector(const Matrix* m, const Vector* x, Vector* y)
 /* 行列の1行をベクトルとして取得 */
 Vector matrix_get_row(const Matrix* m, int row)
 {
-    /* rowがmの行の範囲外の場合 */
-    if(row < 0 || row >= m->rows)
-    {
-        fprintf(stderr,
-            "matrix_get_row: Row index out of bounds.\n");
-
-        return (Vector){0}; // size:0, data:NULLのベクトルを返す
-    }
-
     Vector v = vector_create(m->cols);
 
-    /* vector_createでメモリの確保に失敗していた場合 */
-    if(v.data == NULL)
-        return v; // size:0, data:NULLのベクトルを返す
-
-    /* 正常な処理 */
     for(int c = 0; c < m->cols; c++)
         v.data[c] = matrix_get(m, row, c);
 
     return v;
 }
-
 
 /* ===== 活性化関数 ===== */
 
@@ -528,8 +512,6 @@ void activation_backward_impl (
 /* Activationのメモリ解放 */
 void activation_destroy_impl(Layer* pLayer)
 {
-    /* 何もしない */
-
     /* 使用しない引数 */
     (void)pLayer;
 }
@@ -590,11 +572,11 @@ Sequential sequential_create(Layer** layers, int layerCount)
     for (int i = 0; i < layerCount; i++)
         seq.layers[i] = layers[i];
         
-    /* ネットワーク入力の勾配 */
+    /* ネットワークの入力とその勾配 */
     seq.outputs[0] = vector_create(layers[0]->input_size);
     seq.gradients[0] = vector_create(layers[0]->input_size);
         
-    /* 各層の出力に対する勾配 */
+    /* 各層の出力とその勾配 */
     for (int i = 0; i < layerCount; i++)
     {
         seq.outputs[i + 1] = vector_create(layers[i]->output_size);
